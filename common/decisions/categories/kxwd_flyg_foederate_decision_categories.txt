@@ -1,0 +1,11 @@
+flyg_gothic_foedus = {
+	icon = GFX_decision_category_foreign_policy
+	priority = 10
+	allowed = {
+		original_tag = SWE
+	}
+	visible = {
+		flyg_gothic_foedus_enabled = yes
+	}
+	visible_when_empty = yes
+}

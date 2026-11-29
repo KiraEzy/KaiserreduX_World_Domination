@@ -1,0 +1,21 @@
+# Gate for the Gothic Foedus commune decisions (Nils Flyg path for Sweden).
+# True once Flyg has won the Swedish revolution (SWE_flag_flyg_victory_2, set in
+# swerev.55) and a Flyg-aligned government still rules Sweden as a free state.
+# Flyg can swap his ideology along the path and either of his two successors can
+# inherit, so we match the leader's sub-ideology rather than a fixed government.
+# NB: Flyg's own Bukharinism swap assigns the radical_socialist bukharinist_subtype
+# (the KX swap tooltip mislabels it as totalist), so a hard has_government = totalist
+# would wrongly hide the Foedus the moment he turns Bukharinist. Do not add one.
+flyg_gothic_foedus_enabled = {
+	original_tag = SWE
+	has_country_flag = SWE_flag_flyg_victory_2
+	is_subject = no
+	OR = {
+		has_country_leader_ideology = natsynd_subtype               # National Syndicalism (Flyg start / successor default)
+		has_country_leader_ideology = british_maximism_subtype      # British Maximism (Flyg)
+		has_country_leader_ideology = tot_left_nationalism_subtype   # Left Nationalism (Flyg)
+		has_country_leader_ideology = bukharinist_subtype            # Bukharinism (Flyg swap; radical_socialist)
+		has_country_leader_ideology = socialist_security_state_subtype # Agaton Blom (successor 1)
+		has_country_leader_ideology = tot_bukharinist_subtype        # Ingeborg Björklund (successor 2)
+	}
+}

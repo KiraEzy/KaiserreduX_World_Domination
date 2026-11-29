@@ -1,0 +1,495 @@
+# The Gothic Foedus — Nils Flyg's foederate communes (Sweden, natsynd path).
+# Gated by flyg_gothic_foedus_enabled. Each decision lights up the moment its
+# anchor state is held by Sweden or a Swedish subject; on completion it cores
+# the WHOLE historical extent at once (via region triggers, never a hand-listed
+# state dump), but transfers only the states currently controlled — base KX
+# "return states to <subject>" hands over the cored-but-unowned remainder later.
+# Every core assignment guards against Flyg's own cores and claims so the direct-war
+# heartland is never handed to a commune, even before Sweden finishes coring it.
+
+flyg_gothic_foedus = {
+
+	##### HISPANIA — Visigothic Iberia (Toledo). Anchor: Madrid. #####
+	SWE_foedus_hispania = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 41 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { SPR = { exists = yes } } SPR = { is_subject_of = SWE } }
+			41 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			SPR = {
+				every_core_state = { remove_core_of = SPR }
+				every_state = { limit = { is_claimed_by = SPR } remove_claim_by = SPR }
+			}
+			every_state = { limit = { is_spain = yes NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = SPR }
+			release = SPR
+			SPR = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = SPR
+				}
+				set_cosmetic_tag = SWE_SPR_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Toledan Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = SPR autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### LUSITANIA — Suevi & Visigoth Iberia's Atlantic march. Anchor: Lisbon. #####
+	SWE_foedus_lusitania = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 112 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { POR = { exists = yes } } POR = { is_subject_of = SWE } }
+			112 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			POR = {
+				every_core_state = { remove_core_of = POR }
+				every_state = { limit = { is_claimed_by = POR } remove_claim_by = POR }
+			}
+			every_state = { limit = { is_portugal = yes NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = POR }
+			release = POR
+			POR = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = POR
+				}
+				set_cosmetic_tag = SWE_POR_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Lusitanian Syndical Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = POR autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### AUSONIA — Ostrogothic Italy (Ravenna); Ausonia = archaic Greek name of Italy, fits the antique family. Anchor: Rome. Po Valley stays Flyg's. #####
+	SWE_foedus_latium = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 2 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { SRI = { exists = yes } } SRI = { is_subject_of = SWE } }
+			2 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			SRI = {
+				every_core_state = { remove_core_of = SRI }
+				every_state = { limit = { is_claimed_by = SRI } remove_claim_by = SRI }
+			}
+			every_state = { limit = { is_european_italy = yes NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = SRI }
+			release = SRI
+			SRI = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = SRI
+				}
+				set_cosmetic_tag = SWE_SRI_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Ravennate Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = SRI autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### AQUITANIA — Visigothic Kingdom of Toulouse. Anchor: Aquitaine. North France stays Flyg's. #####
+	SWE_foedus_aquitania = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 19 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { FRA = { exists = yes } } FRA = { is_subject_of = SWE } }
+			19 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			FRA = {
+				every_core_state = { remove_core_of = FRA }
+				every_state = { limit = { is_claimed_by = FRA } remove_claim_by = FRA }
+			}
+			every_state = { limit = { is_european_france = yes NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = FRA }
+			release = FRA
+			FRA = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = FRA
+				}
+				set_cosmetic_tag = SWE_FRA_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Tolosan Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = FRA autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### PANNONIA — Ostrogoth & Gepid Danube seat. Anchor: Budapest. Regions: Hungary + Slovakia. #####
+	SWE_foedus_pannonia = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 43 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { HUN = { exists = yes } } HUN = { is_subject_of = SWE } }
+			43 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			HUN = {
+				every_core_state = { remove_core_of = HUN }
+				every_state = { limit = { is_claimed_by = HUN } remove_claim_by = HUN }
+			}
+			every_state = { limit = { OR = { region = 27 region = 145 } NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = HUN }
+			release = HUN
+			HUN = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = HUN
+				}
+				set_cosmetic_tag = SWE_HUN_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Pannonian Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = HUN autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### DACIA — the Gothic Oium, first home of the migration. Anchor: Muntenia. Regions: Romania + Transylvania. #####
+	SWE_foedus_dacia = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 46 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { ROM = { exists = yes } } ROM = { is_subject_of = SWE } }
+			46 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			ROM = {
+				every_core_state = { remove_core_of = ROM }
+				every_state = { limit = { is_claimed_by = ROM } remove_claim_by = ROM }
+			}
+			every_state = { limit = { OR = { region = 15 region = 144 } NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = ROM }
+			release = ROM
+			ROM = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = ROM
+				}
+				set_cosmetic_tag = SWE_ROM_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Dacian Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = ROM autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### ILLYRIA — Alaric's Illyricum. Anchor: Belgrade. Regions: Northern + Southern Balkans. #####
+	SWE_foedus_illyria = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 107 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { SER = { exists = yes } } SER = { is_subject_of = SWE } }
+			107 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			SER = {
+				every_core_state = { remove_core_of = SER }
+				every_state = { limit = { is_claimed_by = SER } remove_claim_by = SER }
+			}
+			every_state = { limit = { OR = { region = 143 region = 24 } NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = SER }
+			release = SER
+			SER = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = SER
+				}
+				set_cosmetic_tag = SWE_SER_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Illyrian Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = SER autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### MOESIA — the 376 foederati settlement south of the Danube. Anchor: Sofia. Regions: Bulgaria + Greece. #####
+	SWE_foedus_moesia = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 48 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { BUL = { exists = yes } } BUL = { is_subject_of = SWE } }
+			48 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			BUL = {
+				every_core_state = { remove_core_of = BUL }
+				every_state = { limit = { is_claimed_by = BUL } remove_claim_by = BUL }
+			}
+			every_state = { limit = { OR = { region = 26 region = 25 } NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = BUL }
+			release = BUL
+			BUL = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = BUL
+				}
+				set_cosmetic_tag = SWE_BUL_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Moesian Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = BUL autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### SCYTHIA — Ermanaric's Greuthungi steppe empire. Anchor: Moscow. Central/Northern Russia, Transvolga, Western Steppe. Ukraine (Sillen) excluded. #####
+	SWE_foedus_scythia = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 219 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { RUS = { exists = yes } } RUS = { is_subject_of = SWE } }
+			219 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			RUS = {
+				every_core_state = { remove_core_of = RUS }
+				every_state = { limit = { is_claimed_by = RUS } remove_claim_by = RUS }
+			}
+			every_state = { limit = { OR = { region = 133 region = 132 region = 40 region = 137 } NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = RUS }
+			release = RUS
+			RUS = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = RUS
+				}
+				set_cosmetic_tag = SWE_RUS_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Scythian Revolutionary Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = RUS autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### THE ANGLO REFORMATORY — the whole Anglo world (Britain, Canada, the continental US, Australia, New Zealand) taken into a corrective reformatory. Class purge, not racial: Ireland is spared (a victim of Anglo capital, not the Anglo capitalist), and the Germanic Saxon is venerated, so is_british_isles/is_canada/is_mainland_america + Australia (156) + New Zealand (157) core here, Ireland (region 4) does not. Anchor: Greater London, the City. #####
+	SWE_foedus_britannia = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 126 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { ENG = { exists = yes } } ENG = { is_subject_of = SWE } }
+			126 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			ENG = {
+				every_core_state = { remove_core_of = ENG }
+				every_state = { limit = { is_claimed_by = ENG } remove_claim_by = ENG }
+			}
+			every_state = { limit = { OR = { is_british_isles = yes is_canada = yes is_mainland_america = yes region = 156 region = 157 } NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = ENG }
+			release = ENG
+			ENG = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = ENG
+				}
+				set_cosmetic_tag = SWE_ENG_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Reformatory Board of the Isles"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_reformatory_party long_name = flyg_reformatory_party_long }
+				SWE = { set_autonomy = { target = ENG autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+
+	##### HIBERNIA — the Roman name for Ireland. NOT Anglo (a victim of Anglo capital, so spared the Reformatory) and folded into the Gothic family through Norse Dublin and the Milesian legend that traced the Irish back to Scythia. Anchor: Leinster (Dublin). Cores all of Ireland (region 4). #####
+	SWE_foedus_hibernia = {
+		icon = generic_prepare_civil_war
+		highlight_states = { highlight_state_targets = { state = 113 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+
+		visible = { flyg_gothic_foedus_enabled = yes }
+
+		available = {
+			if = { limit = { IRE = { exists = yes } } IRE = { is_subject_of = SWE } }
+			113 = { owner = { OR = { original_tag = SWE is_subject_of = SWE } } }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { factor = 5 }
+
+		complete_effect = {
+			IRE = {
+				every_core_state = { remove_core_of = IRE }
+				every_state = { limit = { is_claimed_by = IRE } remove_claim_by = IRE }
+			}
+			every_state = { limit = { region = 4 NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } } add_core_of = IRE }
+			release = IRE
+			IRE = {
+				every_core_state = {
+					limit = { AND = { NOT = { is_core_of = SWE } NOT = { is_claimed_by = SWE } OR = { is_owned_by = SWE OWNER = { is_subject_of = SWE } } } }
+					transfer_state_to = IRE
+				}
+				set_cosmetic_tag = SWE_IRE_FOEDUS
+				load_focus_tree = generic_focus
+				create_country_leader = {
+					name = "Hibernian Workers' Committee"
+					picture = "gfx/leaders/SWE/Portrait_SWE_Revolutionary_Committee.png"
+					expire = "1.1.1"
+					ideology = natsynd_subtype
+					traits = { }
+				}
+				set_party_name = { ideology = totalist name = flyg_foedus_party long_name = flyg_foedus_party_long }
+				SWE = { set_autonomy = { target = IRE autonomous_state = flyg_foederate_commune } }
+				set_popularities = { totalist = 85 national_populist = 10 social_conservative = 5 }
+				set_politics = { ruling_party = totalist elections_allowed = no }
+			}
+		}
+	}
+}
