@@ -1,6 +1,12 @@
+# Opens for any of the three Southern Sociology branches. Those focuses are
+# mutually exclusive, so a completed Fitzhugh focus can never cover Hughes or De Bow.
 COR_fitzhugh_protectorates_enabled = {
 	original_tag = COR
-	has_completed_focus = COR_Fitzhughism
+	OR = {
+		has_completed_focus = COR_Fitzhughism
+		has_completed_focus = COR_Hughes
+		has_completed_focus = COR_De_Bow
+	}
 	has_government = totalist
 	has_country_leader = { ruling_only = yes name = "George W. Christians" }
 	has_country_leader_ideology = fitzhughism_subtype

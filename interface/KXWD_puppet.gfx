@@ -9,4 +9,10 @@ spriteTypes = {
         name = "GFX_canada_british_protectorate_icon"
         texturefile = "gfx/interface/autonomy/autonomy_wif_icon.png"
     }
+
+    # Engine looks up GFX_<autonomy id>_icon. The PNG alone is not enough.
+    spriteType = {
+        name = "GFX_flyg_foederate_commune_icon"
+        texturefile = "gfx/interface/autonomy/flyg_foederate_commune_icon.png"
+    }
 }

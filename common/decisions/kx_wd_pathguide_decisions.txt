@@ -457,3 +457,21 @@ HOL_WD_pathguide = {
 		}
 	}
 }
+
+SWE_WD_pathguide = {
+	SWE_tree = {
+		icon = GFX_decision_generic_agreement
+		visible = {
+			tag = SWE
+		}
+		available = {
+			original_tag = SWE
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			country_event = wd_pathguide.27
+		}
+	}
+}

@@ -19,3 +19,245 @@ flyg_gothic_foedus_enabled = {
 		has_country_leader_ideology = tot_bukharinist_subtype        # Ingeborg Björklund (successor 2)
 	}
 }
+
+# State-scope highlights. ROOT is Sweden (the Foedus actor).
+# flyg_show_required_only selects the anchor required for each commune;
+# otherwise the paint is the same geographic core range complete_effect stamps,
+# omitting Flyg cores and claims so the map matches land the commune actually takes.
+
+SWE_foedus_hispania_required_state = {
+	state = 41
+}
+SWE_foedus_hispania_core_state = {
+	is_spain = yes
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_hispania_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_hispania_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_hispania_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_lusitania_required_state = {
+	state = 112
+}
+SWE_foedus_lusitania_core_state = {
+	is_portugal = yes
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_lusitania_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_lusitania_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_lusitania_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_latium_required_state = {
+	state = 2
+}
+SWE_foedus_latium_core_state = {
+	is_european_italy = yes
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_latium_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_latium_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_latium_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_aquitania_required_state = {
+	state = 19
+}
+SWE_foedus_aquitania_core_state = {
+	is_european_france = yes
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_aquitania_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_aquitania_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_aquitania_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_pannonia_required_state = {
+	state = 43
+}
+SWE_foedus_pannonia_core_state = {
+	OR = { region = 27 region = 145 }
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_pannonia_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_pannonia_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_pannonia_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_dacia_required_state = {
+	state = 46
+}
+SWE_foedus_dacia_core_state = {
+	OR = { region = 15 region = 144 }
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_dacia_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_dacia_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_dacia_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_illyria_required_state = {
+	state = 107
+}
+SWE_foedus_illyria_core_state = {
+	OR = { region = 143 region = 24 }
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_illyria_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_illyria_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_illyria_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_moesia_required_state = {
+	state = 48
+}
+SWE_foedus_moesia_core_state = {
+	OR = { region = 26 region = 25 }
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_moesia_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_moesia_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_moesia_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_scythia_required_state = {
+	state = 219
+}
+SWE_foedus_scythia_core_state = {
+	OR = { region = 133 region = 132 region = 40 region = 137 }
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_scythia_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_scythia_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_scythia_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_britannia_required_state = {
+	state = 126
+}
+SWE_foedus_britannia_core_state = {
+	OR = {
+		is_british_isles = yes
+		is_canada = yes
+		is_mainland_america = yes
+		region = 156
+		region = 157
+	}
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_britannia_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_britannia_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_britannia_core_state = yes
+		}
+	}
+}
+
+SWE_foedus_hibernia_required_state = {
+	state = 113
+}
+SWE_foedus_hibernia_core_state = {
+	region = 4
+	NOT = { is_core_of = SWE }
+	NOT = { is_claimed_by = SWE }
+}
+SWE_foedus_hibernia_highlight_state = {
+	OR = {
+		AND = {
+			ROOT = { has_country_flag = flyg_show_required_only }
+			SWE_foedus_hibernia_required_state = yes
+		}
+		AND = {
+			ROOT = { NOT = { has_country_flag = flyg_show_required_only } }
+			SWE_foedus_hibernia_core_state = yes
+		}
+	}
+}

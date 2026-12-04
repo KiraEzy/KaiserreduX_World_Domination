@@ -6,13 +6,52 @@
 # "return states to <subject>" hands over the cored-but-unowned remainder later.
 # Every core assignment guards against Flyg's own cores and claims so the direct-war
 # heartland is never handed to a commune, even before Sweden finishes coring it.
+# Map paint: one highlight list per decision (engine limit). flyg_show_required_only
+# swaps the anchor vs the full commune core range on every Foedus decision.
 
 flyg_gothic_foedus = {
+	# Global highlight switch: flyg_show_required_only swaps required land vs full cores.
+	flyg_show_required_highlight = {
+		icon = generic_form_nation
+		visible = {
+			flyg_gothic_foedus_enabled = yes
+			NOT = { has_country_flag = flyg_show_required_only }
+		}
+		available = { always = yes }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			set_country_flag = flyg_show_required_only
+			custom_effect_tooltip = flyg_show_required_highlight_tt
+		}
+	}
+	flyg_show_core_highlight = {
+		icon = generic_form_nation
+		visible = {
+			flyg_gothic_foedus_enabled = yes
+			has_country_flag = flyg_show_required_only
+		}
+		available = { always = yes }
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 0
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			clr_country_flag = flyg_show_required_only
+			custom_effect_tooltip = flyg_show_core_highlight_tt
+		}
+	}
 
 	##### HISPANIA — Visigothic Iberia (Toledo). Anchor: Madrid. #####
 	SWE_foedus_hispania = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 41 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_hispania_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -56,7 +95,11 @@ flyg_gothic_foedus = {
 	##### LUSITANIA — Suevi & Visigoth Iberia's Atlantic march. Anchor: Lisbon. #####
 	SWE_foedus_lusitania = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 112 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_lusitania_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -100,7 +143,11 @@ flyg_gothic_foedus = {
 	##### AUSONIA — Ostrogothic Italy (Ravenna); Ausonia = archaic Greek name of Italy, fits the antique family. Anchor: Rome. Po Valley stays Flyg's. #####
 	SWE_foedus_latium = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 2 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_latium_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -144,7 +191,11 @@ flyg_gothic_foedus = {
 	##### AQUITANIA — Visigothic Kingdom of Toulouse. Anchor: Aquitaine. North France stays Flyg's. #####
 	SWE_foedus_aquitania = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 19 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_aquitania_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -188,7 +239,11 @@ flyg_gothic_foedus = {
 	##### PANNONIA — Ostrogoth & Gepid Danube seat. Anchor: Budapest. Regions: Hungary + Slovakia. #####
 	SWE_foedus_pannonia = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 43 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_pannonia_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -232,7 +287,11 @@ flyg_gothic_foedus = {
 	##### DACIA — the Gothic Oium, first home of the migration. Anchor: Muntenia. Regions: Romania + Transylvania. #####
 	SWE_foedus_dacia = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 46 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_dacia_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -276,7 +335,11 @@ flyg_gothic_foedus = {
 	##### ILLYRIA — Alaric's Illyricum. Anchor: Belgrade. Regions: Northern + Southern Balkans. #####
 	SWE_foedus_illyria = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 107 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_illyria_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -320,7 +383,11 @@ flyg_gothic_foedus = {
 	##### MOESIA — the 376 foederati settlement south of the Danube. Anchor: Sofia. Regions: Bulgaria + Greece. #####
 	SWE_foedus_moesia = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 48 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_moesia_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -364,7 +431,11 @@ flyg_gothic_foedus = {
 	##### SCYTHIA — Ermanaric's Greuthungi steppe empire. Anchor: Moscow. Central/Northern Russia, Transvolga, Western Steppe. Ukraine (Sillen) excluded. #####
 	SWE_foedus_scythia = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 219 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_scythia_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -408,7 +479,11 @@ flyg_gothic_foedus = {
 	##### THE ANGLO REFORMATORY — the whole Anglo world (Britain, Canada, the continental US, Australia, New Zealand) taken into a corrective reformatory. Class purge, not racial: Ireland is spared (a victim of Anglo capital, not the Anglo capitalist), and the Germanic Saxon is venerated, so is_british_isles/is_canada/is_mainland_america + Australia (156) + New Zealand (157) core here, Ireland (region 4) does not. Anchor: Greater London, the City. #####
 	SWE_foedus_britannia = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 126 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_britannia_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 
@@ -452,7 +527,11 @@ flyg_gothic_foedus = {
 	##### HIBERNIA — the Roman name for Ireland. NOT Anglo (a victim of Anglo capital, so spared the Reformatory) and folded into the Gothic family through Norse Dublin and the Milesian legend that traced the Irish back to Scythia. Anchor: Leinster (Dublin). Cores all of Ireland (region 4). #####
 	SWE_foedus_hibernia = {
 		icon = generic_prepare_civil_war
-		highlight_states = { highlight_state_targets = { state = 113 } highlight_color_while_active = 3 highlight_color_before_active = 2 }
+		highlight_states = {
+			highlight_states_trigger = { SWE_foedus_hibernia_highlight_state = yes }
+			highlight_color_while_active = 3
+			highlight_color_before_active = 2
+		}
 
 		visible = { flyg_gothic_foedus_enabled = yes }
 

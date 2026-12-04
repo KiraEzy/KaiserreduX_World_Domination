@@ -311,3 +311,15 @@ country_event = { #Netherlands Pathguide
 		name = wd_pathguide.26.a
 	}
 }
+
+country_event = { #Sweden Gothic Foedus Pathguide
+	id = wd_pathguide.27
+	title = wd_pathguide.27.t
+	desc = wd_pathguide.27.d
+	picture = GFX_report_event_generic_diplomacy1
+
+	is_triggered_only = yes
+	option = { #Yes
+		name = wd_pathguide.27.a
+	}
+}
